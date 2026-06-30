@@ -9,7 +9,11 @@ const figmaAssetPlugin = {
     if (id.startsWith('figma:asset/')) return '\0' + id
   },
   load(id: string) {
-    if (id.startsWith('\0figma:asset/')) return 'export default ""'
+    if (id.startsWith('\0figma:asset/')) {
+      const filename = id.slice('\0figma:asset/'.length)
+      const assetPath = path.resolve(__dirname, 'src/assets', filename).replace(/\\/g, '/')
+      return `export { default } from ${JSON.stringify(assetPath + '?url')}`
+    }
   },
 }
 

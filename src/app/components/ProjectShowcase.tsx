@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, ExternalLink, Clock, Users, Target, Smartphone, Heart, ShoppingCart, Recycle, TrendingUp, Zap, Eye, Lightbulb, TestTube, Maximize2 } from 'lucide-react'
 import svgPathsGrocerease from '../imports/svg-olvy9pkhx9'
 import curalinkLogo from 'figma:asset/6caca905d41770e9c4985d95067bf18d70a4a3cb.png'
-import lushMockup from 'figma:asset/c82822b40ab451b288038226a539945db3400fa1.png'
 import lushLogo from 'figma:asset/67c5950f01f7ebd405c9463e543b552a10f11d1b.png'
+import LushMockupAnimation from './LushMockupAnimation'
 
 const ProjectShowcase = ({ onNavigateToProject }) => {
   const [selectedProject, setSelectedProject] = useState(null)
@@ -338,7 +338,10 @@ const ProjectShowcase = ({ onNavigateToProject }) => {
             >
               <div className="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform group-hover:-translate-y-2 h-full flex flex-col">
                 {/* Image Section */}
-                <div className={`${project.id === 'lush' ? 'h-80 bg-gray-50' : 'h-80 bg-gradient-to-br'} ${project.color} relative overflow-hidden`}>
+                <div className={`${project.id === 'lush' ? 'h-80 bg-[#5a2578]' : 'h-80 bg-gradient-to-br'} ${project.color} relative overflow-hidden`}>
+                  {project.id === 'lush' ? (
+                    <LushMockupAnimation />
+                  ) : (
                   <div className="absolute inset-0 flex items-center justify-center">
                     {project.id === 'grocerease' ? (
                       <div className="w-32 h-32 rounded-3xl bg-white/30 backdrop-blur-sm flex items-center justify-center p-3 shadow-lg">
@@ -358,19 +361,11 @@ const ProjectShowcase = ({ onNavigateToProject }) => {
                           </g>
                         </svg>
                       </div>
-                    ) : project.id === 'lush' ? (
-                      /* Lush AI Professional Mockup - Clean Presentation */
-                      <div className="w-full h-full flex items-center justify-center">
-                        <img 
-                          src={lushMockup} 
-                          alt="Lush AI tablet mockup" 
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
                     ) : (
                       <project.icon className="w-20 h-20 text-white/20" />
                     )}
                   </div>
+                  )}
                   <div className={`${project.id === 'lush' ? 'absolute top-6 left-6' : 'absolute top-6 left-6'}`}>
                     <span className={`${project.id === 'lush' ? 'bg-gray-800 text-white' : 'bg-white/20 backdrop-blur-sm text-white'} px-3 py-1 rounded-full text-sm`}>
                       {project.category}
@@ -446,7 +441,7 @@ const ProjectShowcase = ({ onNavigateToProject }) => {
                 <div className="flex items-start space-x-6">
                   <div className={`w-16 h-16 backdrop-blur-sm rounded-2xl flex items-center justify-center overflow-hidden ${selectedProject.id === 'lush' ? 'bg-white' : 'bg-white/20'}`}>
                     {selectedProject.id === 'lush' ? (
-                      <img src={lushLogo} alt="Lush AI Logo" className="w-12 h-12 object-contain" />
+                      <img src="/logo.png" alt="Lush AI Logo" className="w-12 h-12 object-contain" />
                     ) : (
                       <selectedProject.icon className="w-8 h-8" />
                     )}
